@@ -3,6 +3,7 @@ name = "data-observability-sql-lineage"
 version = "0.1.0"
 description = "Column-level SQL lineage parsing, automated data observability, and blast radius impact analysis"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110.0",
