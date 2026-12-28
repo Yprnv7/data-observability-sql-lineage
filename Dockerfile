@@ -4,8 +4,9 @@ WORKDIR /app
 
 COPY pyproject.toml .
 COPY src/ ./src/
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir .
+COPY requirements.lock .
+RUN pip install --no-cache-dir --require-hashes -r requirements.lock
+ENV PYTHONPATH=/app
 
 RUN addgroup --system appuser && adduser --system --ingroup appuser appuser && \
     chown -R appuser:appuser /app
